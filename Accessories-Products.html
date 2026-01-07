@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Star Coding | Accessories</title>
+    <style>
+        .product-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .product-card:hover {
+            border-color: rgba(139, 92, 246, 0.5);
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .section-divider {
+            background: linear-gradient(to right, rgba(139, 92, 246, 0.2), transparent);
+            border-left: 4px solid #8b5cf6;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 selection:bg-violet-500 selection:text-white">
+
+<nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/5 font-sans">
+    <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3 group cursor-pointer">
+                <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-fuchsia-600 rounded-lg flex items-center justify-center shadow-lg shadow-violet-500/20 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-star text-white"></i>
+                </div>
+                <h1 class="text-2xl font-black tracking-tighter uppercase">
+                    STAR <span class="text-violet-500">CODING</span>
+                </h1>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wider">
+                <a href="index.html" class="hover:text-violet-400 transition-colors duration-300">Home</a>
+                
+                <a href="All_Products.html" class="text-violet-400 border-b-2 border-violet-500 pb-1 transition-colors duration-300">Products</a>
+                
+                <a href="contact.html" class="hover:text-violet-400 transition-colors duration-300">Contact Us</a>
+                
+                <a href="About.html" class="hover:text-violet-400 transition-colors duration-300">About Us</a>
+                
+                <a href="cart.html" class="relative group p-2 bg-white/5 rounded-full">
+                    <i class="fa-solid fa-cart-shopping text-xl hover:text-violet-400 transition-colors"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-violet-600 text-[10px] w-4 h-4 flex items-center justify-center rounded-full border-2 border-slate-950 font-bold">0</span>
+                </a>
+                
+                <a href="login.html" class="bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-2 rounded-full shadow-lg shadow-violet-600/20 active:scale-95 transition-all font-bold">
+                    Login In
+                </a>
+            </div>
+
+            <button id="mobile-btn" class="md:hidden text-violet-500">
+                <i class="fa-solid fa-bars-staggered text-3xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden absolute left-0 right-0 top-full bg-slate-950 border-b border-white/5 animate-fade-down">
+        <div class="flex flex-col space-y-4 p-8 items-center text-lg shadow-2xl">
+            <a href="index.html" class="hover:text-violet-400 transition-colors">Home</a>
+            
+            <a href="All_Products.html" class="text-violet-400 font-bold">Products</a>
+            
+            <a href="contact.html" class="hover:text-violet-400 transition-colors">Contact Us</a>
+            <a href="About.html" class="hover:text-violet-400 transition-colors">About Us</a>
+            <a href="cart.html" class="hover:text-violet-400 transition-colors">Cart</a>
+            <a href="login.html" class="text-violet-500 font-bold">Login In</a>
+        </div>
+    </div>
+</nav>
+
+    <header class="py-16 text-center relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <h1 class="text-5xl md:text-6xl font-black mb-4 tracking-tight">Audio & Phone <span class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-400">Accessories</span></h1>
+            <p class="text-slate-400 max-w-2xl mx-auto italic text-lg">Enhance your digital lifestyle with our premium selected accessories.</p>
+        </div>
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-violet-600/10 blur-[100px] -z-10"></div>
+    </header>
+
+    <main class="container mx-auto px-6 pb-24">
+
+        <div class="mb-24">
+            <div class="section-divider p-4 mb-12 rounded-r-xl">
+                <h2 class="text-3xl font-bold px-4">🎧 Audio Accessories</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Wireless Earbuds.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl transition-transform group-hover:scale-105" alt="">
+                    <h5 class="font-bold text-xl mt-6">Wireless Earbuds</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Compact earbuds with clear sound and long battery life</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,390 EGP</span>
+                    <button onclick="addToCart('Wireless Earbuds', 1390, 'Wireless Earbuds.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 py-4 rounded-2xl font-black shadow-lg transition-all active:scale-95">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Bluetooth Headphones.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl transition-transform group-hover:scale-105" alt="">
+                    <h5 class="font-bold text-xl mt-6">Bluetooth Headphones</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Comfortable over-ear headphones with deep bass</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,590 EGP</span>
+                    <button onclick="addToCart('Bluetooth Headphones', 1590, 'Bluetooth Headphones.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 py-4 rounded-2xl font-black shadow-lg transition-all active:scale-95">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Noise-Cancelling Headphones.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl transition-transform group-hover:scale-105" alt="">
+                    <h5 class="font-bold text-xl mt-6">Noise-Cancelling Headphones</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Blocks background noise for focused listening</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,000 EGP</span>
+                    <button onclick="addToCart('Noise-Cancelling Headphones', 1000, 'Noise-Cancelling Headphones.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all active:scale-95">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Portable Speaker.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl transition-transform group-hover:scale-105" alt="">
+                    <h5 class="font-bold text-xl mt-6 text-fuchsia-400">Portable Speaker</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Strong, clear audio for outdoor and indoor use</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,450 EGP</span>
+                    <button onclick="addToCart('Portable Bluetooth Speaker', 1450, 'Portable Bluetooth Speaker.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Gaming Headset.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl transition-transform group-hover:scale-105" alt="">
+                    <h5 class="font-bold text-xl mt-6 text-fuchsia-400">Gaming Headset</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">High-quality mic and surround sound for gaming</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,350 EGP</span>
+                    <button onclick="addToCart('Gaming Headset', 1350, 'Gaming Headset.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="USB Microphone.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl transition-transform group-hover:scale-105" alt="">
+                    <h5 class="font-bold text-xl mt-6 text-fuchsia-400">USB Microphone</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Crystal-clear recording for podcasts and streaming</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,550 EGP</span>
+                    <button onclick="addToCart('USB Microphone', 1550, 'USB Microphone.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-24">
+            <div class="section-divider p-4 mb-12 rounded-r-xl">
+                <h2 class="text-3xl font-bold px-4">📱 Phone Accessories</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Silicone Phone Case.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl" alt="">
+                    <h5 class="font-bold text-xl mt-6">Silicone Phone Case</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Soft, shockproof case that protects against drops</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">129 EGP</span>
+                    <button onclick="addToCart('Silicone Phone Case', 129, 'Silicone Phone Case.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Tempered Glass.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl" alt="">
+                    <h5 class="font-bold text-xl mt-6">Tempered Glass</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Scratch-resistant glass with HD clarity</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">99 EGP</span>
+                    <button onclick="addToCart('Tempered Glass Screen Protector', 99, 'Tempered Glass Screen Protector.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Fast USB-C Cable.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl" alt="">
+                    <h5 class="font-bold text-xl mt-6">Fast USB-C Cable</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Durable cable with high-speed charging support</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">120 EGP</span>
+                    <button onclick="addToCart('Fast Charging Cable (USB-C)', 120, 'Fast Charging Cable (USB-C).jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Wireless Charger Pad.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl" alt="">
+                    <h5 class="font-bold text-xl mt-6 text-fuchsia-400">Wireless Charger</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Charge your phone without messy cables</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,800 EGP</span>
+                    <button onclick="addToCart('Wireless Charger Pad', 1800, 'Wireless Charger Pad.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Car Phone Holder.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl" alt="">
+                    <h5 class="font-bold text-xl mt-6 text-fuchsia-400">Car Phone Holder</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Keeps your phone stable while driving safely</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">1,270 EGP</span>
+                    <button onclick="addToCart('Magnetic Car Phone Holder', 1270, 'Magnetic Car Phone Holder.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+                <div class="product-card p-8 rounded-[2.5rem] flex flex-col items-center text-center group">
+                    <img src="Power Bank 10000mAh.jpg" class="w-44 h-44 rounded-full border-4 border-violet-500/20 -mt-20 shadow-2xl" alt="">
+                    <h5 class="font-bold text-xl mt-6 text-fuchsia-400">10k Power Bank</h5>
+                    <p class="text-slate-400 text-sm mt-2 flex-grow">Portable battery that charges devices twice</p>
+                    <span class="text-green-400 font-bold text-2xl my-6">2,600 EGP</span>
+                    <button onclick="addToCart('Power Bank 10000mAh', 2600, 'Power Bank 10000mAh.jpg')" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 py-4 rounded-2xl font-black transition-all">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center pt-12">
+            <a href="index.html" class="inline-flex items-center space-x-3 bg-white/5 border border-white/10 px-12 py-5 rounded-full font-bold hover:bg-white/10 transition-all active:scale-95 shadow-2xl shadow-black/50">
+                <i class="fa-solid fa-house text-violet-500"></i>
+                <span>Back to Home</span>
+            </a>
+        </div>
+
+        <style>
+    .toast-card {
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        padding: 12px 20px;
+        border-radius: 12px;
+        color: white;
+        box-shadow: 0 10px 15px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        animation: slideIn 0.3s ease-out forwards;
+    }
+    @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+    .toast-card.fade-out { animation: slideOut 0.3s ease-in forwards; }
+    @keyframes slideOut { from { transform: translateX(0); opacity: 1; } to { transform: translateX(100%); opacity: 0; } }
+</style>
+    </main>
+
+    <div id="toast-container" class="fixed top-20 right-5 z-[100] space-y-3"></div>
+
+
+
+<footer class="bg-slate-950 border-t border-white/5 pt-16 pb-8 mt-20 font-sans text-center md:text-left">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-violet-500">STAR CODING</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">Your premium destination for tech and home essentials. Quality and trust since 2025.</p>
+      </div>
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-200">Quick Links</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a href="All_Products.html" class="hover:text-violet-500">Catalog</a></li>
+          <li><a href="cart.html" class="hover:text-violet-500">My Cart</a></li>
+          <li><a href="contact.html" class="hover:text-violet-500">Support</a></li>
+        </ul>
+      </div>
+      <div class="space-y-4 text-center">
+        <h3 class="text-lg font-bold text-slate-200">Follow Us</h3>
+        <div class="flex justify-center space-x-4">
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-white/5 text-center text-slate-600 text-xs tracking-widest uppercase">
+      &copy; 2025 <span class="text-violet-500 font-bold">Star Coding</span>. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+<script type="module" src="auth-state.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Menu Toggle Logic
+        const btn = document.getElementById('mobile-btn');
+        const menu = document.getElementById('mobile-menu');
+        if(btn) btn.onclick = () => menu.classList.toggle('hidden');
+    </script>
+
+</body>
+</html> 

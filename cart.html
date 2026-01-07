@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Star Coding | My Shopping Cart</title>
+    <style>
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .table-header {
+            background: rgba(139, 92, 246, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen">
+
+<nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/5 font-sans">
+    <div class="container mx-auto px-6 py-4">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-fuchsia-600 rounded-lg flex items-center justify-center shadow-lg shadow-violet-500/20 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-star text-white"></i>
+                </div>
+                <h1 class="text-2xl font-black tracking-tighter uppercase">
+                    STAR <span class="text-violet-500">CODING</span>
+                </h1>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wider">
+                <a href="index.html" class="hover:text-violet-400 transition-colors duration-300">Home</a>
+                <a href="All_Products.html" class="hover:text-violet-400 transition-colors duration-300">Products</a>
+                <a href="contact.html" class="hover:text-violet-400 transition-colors duration-300">Contact Us</a>
+                <a href="About.html" class="hover:text-violet-400 transition-colors duration-300">About Us</a>
+                
+                <a href="cart.html" class="relative group p-2 bg-slate-800 rounded-full border-b-2 border-violet-500 shadow-inner">
+                    <i class="fa-solid fa-cart-shopping text-xl text-violet-400"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-violet-600 text-[10px] w-4 h-4 flex items-center justify-center rounded-full border-2 border-slate-950 font-bold">0</span>
+                </a>
+                
+                <a href="login.html" class="bg-gradient-to-r from-violet-600 to-fuchsia-600 px-6 py-2 rounded-full shadow-lg shadow-violet-600/20 active:scale-95 transition-all font-bold">
+                    Login In
+                </a>
+            </div>
+
+            <button id="mobile-btn" class="md:hidden text-violet-500">
+                <i class="fa-solid fa-bars-staggered text-3xl"></i>
+            </button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden absolute left-0 right-0 top-full bg-slate-950 border-b border-white/5 animate-fade-down">
+        <div class="flex flex-col space-y-4 p-8 items-center text-lg shadow-2xl">
+            <a href="index.html" class="hover:text-violet-400 transition-colors">Home</a>
+            <a href="All_Products.html" class="hover:text-violet-400 transition-colors">Products</a>
+            <a href="contact.html" class="hover:text-violet-400 transition-colors">Contact Us</a>
+            <a href="About.html" class="hover:text-violet-400 transition-colors">About Us</a>
+            
+            <a href="cart.html" class="text-violet-400 font-bold flex items-center gap-2">
+                <i class="fa-solid fa-cart-shopping"></i> Cart
+            </a>
+            
+            <a href="login.html" class="text-violet-500 font-bold">Login In</a>
+        </div>
+    </div>
+</nav>
+
+    <main class="container mx-auto my-16 px-6">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-black mb-4 text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-500">
+                Shopping Cart
+            </h2>
+            <p class="text-slate-400 italic">Review your selected items and proceed to checkout.</p>
+        </div>
+
+        <div class="glass-panel rounded-[2.5rem] p-4 md:p-8 shadow-2xl relative overflow-hidden">
+            <div class="absolute -top-24 -left-24 w-64 h-64 bg-violet-600/10 blur-[80px] -z-10"></div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="table-header text-violet-400 uppercase text-xs tracking-widest">
+                            <th class="py-5 px-6 rounded-l-2xl">Product Details</th>
+                            <th class="py-5 px-6">Price</th>
+                            <th class="py-5 px-6 text-center">Quantity</th>
+                            <th class="py-5 px-6">Subtotal</th>
+                            <th class="py-5 px-6 text-center rounded-r-2xl">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cart-items" class="divide-y divide-white/5">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="mt-12 flex flex-col items-end border-t border-white/5 pt-10">
+                <div class="bg-white/5 p-8 rounded-3xl border border-white/10 w-full md:w-96 space-y-6">
+                    <div class="flex justify-between items-center">
+                        <span class="text-slate-400">Items Total:</span>
+                        <span class="text-xl font-bold"><span id="cart-total">0</span> EGP</span>
+                    </div>
+                    <div class="flex justify-between items-center text-green-400">
+                        <span class="text-sm">Shipping:</span>
+                        <span class="text-sm font-bold uppercase tracking-widest">Free</span>
+                    </div>
+                    <div class="h-px bg-white/10 my-4"></div>
+                    <div class="flex justify-between items-center text-2xl font-black">
+                        <span>Grand Total:</span>
+                        <span class="text-violet-500"><span id="final-total">0</span> EGP</span>
+                    </div>
+                    <div class="flex flex-col gap-3 pt-4">
+                        <a href="checkout.html" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 py-4 rounded-2xl font-black text-center shadow-xl shadow-violet-600/20 active:scale-95 transition-all">
+                            CHECKOUT NOW
+                        </a>
+                        <a href="All_Products.html" class="w-full bg-white/5 hover:bg-white/10 py-4 rounded-2xl font-bold text-center border border-white/10 transition-all">
+                            Continue Shopping
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="confirm-modal" class="fixed inset-0 z-[110] hidden flex items-center justify-center bg-slate-950/60 backdrop-blur-sm animate-fade-in">
+    <div class="glass-card p-8 rounded-[2rem] max-w-sm w-full mx-6 text-center border border-white/10 shadow-2xl">
+        <div class="w-16 h-16 bg-red-500/10 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+            <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Are you sure?</h3>
+        <p class="text-slate-400 text-sm mb-8">Do you really want to remove this item from your cart?</p>
+        <div class="flex gap-4">
+            <button id="confirm-cancel" class="flex-1 py-3 rounded-xl bg-white/5 hover:bg-white/10 transition-all font-bold text-slate-300">Cancel</button>
+            <button id="confirm-yes" class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-500 transition-all font-bold text-white shadow-lg shadow-red-600/20">Yes, Delete</button>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+    .animate-fade-in { animation: fade-in 0.2s ease-out; }
+</style>
+
+    </main>
+
+<footer class="bg-slate-950 border-t border-white/5 pt-16 pb-8 mt-20 font-sans text-center md:text-left">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-violet-500">STAR CODING</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">Your premium destination for tech and home essentials. Quality and trust since 2025.</p>
+      </div>
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-200">Quick Links</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a href="All_Products.html" class="hover:text-violet-500">Catalog</a></li>
+          <li><a href="cart.html" class="hover:text-violet-500">My Cart</a></li>
+          <li><a href="contact.html" class="hover:text-violet-500">Support</a></li>
+        </ul>
+      </div>
+      <div class="space-y-4 text-center">
+        <h3 class="text-lg font-bold text-slate-200">Follow Us</h3>
+        <div class="flex justify-center space-x-4">
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-white/5 text-center text-slate-600 text-xs tracking-widest uppercase">
+      &copy; 2025 <span class="text-violet-500 font-bold">Star Coding</span>. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+<script type="module" src="auth-state.js"></script>
+    <script src="script.js"></script>
+    <script>
+      
+        document.addEventListener("DOMContentLoaded", () => {
+            if (typeof displayCart === "function") {
+                displayCart();
+            }
+        
+            const observer = new MutationObserver(() => {
+                const totalText = document.getElementById('cart-total').innerText;
+                document.getElementById('final-total').innerText = totalText;
+            });
+            observer.observe(document.getElementById('cart-total'), { childList: true });
+        });
+
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-btn');
+        const menu = document.getElementById('mobile-menu');
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>

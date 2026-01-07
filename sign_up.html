@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Star Coding | Create Account</title>
+    <style>
+        .glass-card {
+            background: rgba(30, 41, 59, 0.4);
+            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .input-glow:focus {
+            box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+            border-color: rgba(139, 92, 246, 0.5);
+        }
+
+        .toast-notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            background: rgba(30, 41, 59, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .toast-notification.success {
+            border-color: rgba(34, 197, 94, 0.5);
+        }
+
+        .toast-notification.error {
+            border-color: rgba(239, 68, 68, 0.5);
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top: 3px solid white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen flex flex-col selection:bg-violet-500 selection:text-white">
+
+<nav class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-white/5 font-sans">
+    <div class="container mx-auto px-6 py-4 text-white">
+        <div class="flex items-center justify-between">
+            <div class="flex items-center space-x-3 group cursor-pointer" onclick="window.location.href='index.html'">
+                <div class="w-10 h-10 bg-gradient-to-br from-violet-500 to-fuchsia-600 rounded-lg flex items-center justify-center shadow-lg shadow-violet-500/20 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-star text-white"></i>
+                </div>
+                <h1 class="text-2xl font-black tracking-tighter uppercase">
+                    STAR <span class="text-violet-500">CODING</span>
+                </h1>
+            </div>
+
+            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold tracking-wider">
+                <a href="index.html" class="hover:text-violet-400 transition-colors duration-300">Home</a>
+                <a href="All_Products.html" class="hover:text-violet-400 transition-colors duration-300">Products</a>
+                <a href="contact.html" class="hover:text-violet-400 transition-colors duration-300">Contact Us</a>
+                <a href="About.html" class="hover:text-violet-400 transition-colors duration-300">About Us</a>
+                
+                <a href="cart.html" class="relative group p-2 bg-white/5 rounded-full hover:bg-white/10 transition-all">
+                    <i class="fa-solid fa-cart-shopping text-xl hover:text-violet-400 transition-colors"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-violet-600 text-[10px] w-4 h-4 flex items-center justify-center rounded-full border-2 border-slate-950 font-bold">0</span>
+                </a>
+                
+                <a href="login.html" class="bg-violet-600 text-white px-6 py-2.5 rounded-full font-bold shadow-[0_0_20px_rgba(139,92,246,0.6)] border border-violet-400/50 transition-all active:opacity-80">
+                    Login In
+                </a>
+            </div>
+
+            <button id="mobile-btn" aria-label="Open menu" class="md:hidden text-violet-500">
+                <i class="fa-solid fa-bars-staggered text-3xl"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden absolute left-0 right-0 top-full bg-slate-950 border-b border-white/5 animate-fade-down">
+        <div class="flex flex-col space-y-4 p-8 items-center text-lg shadow-2xl">
+            <a href="index.html" class="hover:text-violet-400 transition-colors">Home</a>
+            <a href="All_Products.html" class="hover:text-violet-400 transition-colors">Products</a>
+            <a href="contact.html" class="hover:text-violet-400 transition-colors">Contact Us</a>
+            <a href="About.html" class="hover:text-violet-400 transition-colors">About Us</a>
+            <a href="cart.html" class="hover:text-violet-400 transition-colors">Cart</a>
+            <a href="login.html" class="text-violet-400 font-black border-b-2 border-violet-500 pb-1">
+                Login In
+            </a>
+        </div>
+    </div>
+</nav>
+
+    <main class="flex-grow flex items-center justify-center px-6 py-12 relative overflow-hidden">
+        
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-fuchsia-600/10 blur-[130px] rounded-full -z-10"></div>
+
+        <div class="glass-card w-full max-w-2xl p-8 md:p-12 rounded-[2.5rem] relative">
+            <div class="text-center mb-10">
+                <h1 class="text-4xl font-black mb-2 uppercase tracking-tight">Create Account</h1>
+                <p class="text-slate-400 text-sm italic">Join our premium community today.</p>
+            </div>
+
+            <form id="signup-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2 group">
+                        <label class="text-[10px] font-bold uppercase text-slate-500 ml-2 tracking-[0.2em]">Full Name</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-id-card absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-violet-500 transition-colors"></i>
+                            <input type="text" id="fullname" placeholder="John Doe" class="w-full bg-slate-900/50 border border-white/10 p-4 pl-12 rounded-2xl outline-none input-glow transition-all" required />
+                        </div>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-[10px] font-bold uppercase text-slate-500 ml-2 tracking-[0.2em]">Username</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-at absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-violet-500 transition-colors"></i>
+                            <input type="text" id="username" placeholder="johndoe24" class="w-full bg-slate-900/50 border border-white/10 p-4 pl-12 rounded-2xl outline-none input-glow transition-all" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-2 group">
+                    <label class="text-[10px] font-bold uppercase text-slate-500 ml-2 tracking-[0.2em]">Email Address</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-violet-500 transition-colors"></i>
+                        <input type="email" id="email" placeholder="example@mail.com" class="w-full bg-slate-900/50 border border-white/10 p-4 pl-12 rounded-2xl outline-none input-glow transition-all" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2 group">
+                        <label class="text-[10px] font-bold uppercase text-slate-500 ml-2 tracking-[0.2em]">Password</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-violet-500 transition-colors"></i>
+                            <input type="password" id="password" placeholder="••••••••" class="w-full bg-slate-900/50 border border-white/10 p-4 pl-12 rounded-2xl outline-none input-glow transition-all" required />
+                        </div>
+                    </div>
+                    <div class="space-y-2 group">
+                        <label class="text-[10px] font-bold uppercase text-slate-500 ml-2 tracking-[0.2em]">Confirm</label>
+                        <div class="relative">
+                            <i class="fa-solid fa-shield-check absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-violet-500 transition-colors"></i>
+                            <input type="password" id="confirm-password" placeholder="••••••••" class="w-full bg-slate-900/50 border border-white/10 p-4 pl-12 rounded-2xl outline-none input-glow transition-all" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-2">
+                    <label class="flex items-center gap-3 text-xs text-slate-400 cursor-pointer hover:text-white transition-colors">
+                        <input type="checkbox" id="terms" class="w-4 h-4 accent-violet-500 rounded border-white/10 bg-slate-900" required>
+                        I agree to the <span class="text-violet-400 underline">Terms of Service</span> and Privacy Policy.
+                    </label>
+                </div>
+
+                <button type="submit" id="signup-btn" class="w-full bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-violet-600/20 active:scale-95 transition-all text-lg uppercase tracking-widest mt-4 flex items-center justify-center gap-3">
+                    <span id="btn-text">Create My Account</span>
+                    <div id="btn-spinner" class="loading-spinner hidden"></div>
+                </button>
+            </form>
+
+            <div class="mt-10 text-center text-sm border-t border-white/5 pt-8">
+                <span class="text-slate-500">Already have an account?</span>
+                <a href="login.html" class="text-violet-400 font-bold hover:underline ml-1 text-shadow">Sign In</a>
+            </div>
+        </div>
+    </main>
+
+<footer class="bg-slate-950 border-t border-white/5 pt-16 pb-8 mt-20 font-sans text-center md:text-left">
+  <div class="container mx-auto px-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+      <div class="space-y-4">
+        <h2 class="text-2xl font-bold text-violet-500">STAR CODING</h2>
+        <p class="text-slate-400 text-sm leading-relaxed">Your premium destination for tech and home essentials. Quality and trust since 2025.</p>
+      </div>
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-slate-200">Quick Links</h3>
+        <ul class="space-y-2 text-slate-400 text-sm">
+          <li><a href="All_Products.html" class="hover:text-violet-500">Catalog</a></li>
+          <li><a href="cart.html" class="hover:text-violet-500">My Cart</a></li>
+          <li><a href="contact.html" class="hover:text-violet-500">Support</a></li>
+        </ul>
+      </div>
+      <div class="space-y-4 text-center">
+        <h3 class="text-lg font-bold text-slate-200">Follow Us</h3>
+        <div class="flex justify-center space-x-4">
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" class="w-11 h-11 rounded-xl bg-white/5 flex items-center justify-center hover:bg-violet-600 transition-all"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-12 pt-8 border-t border-white/5 text-center text-slate-600 text-xs tracking-widest uppercase">
+      &copy; 2025 <span class="text-violet-500 font-bold">Star Coding</span>. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+<script type="module" src="auth-state.js"></script>
+    <script src="script.js"></script>
+    <script type="module">
+        import { auth, db } from './firebase-config.js';
+        import { createUserWithEmailAndPassword } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { doc, setDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        const btn = document.getElementById('mobile-btn');
+        const menu = document.getElementById('mobile-menu');
+        if(btn) btn.onclick = () => menu.classList.toggle('hidden');
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast-notification ${type}`;
+            
+            const icon = type === 'success' ? 
+                '<i class="fa-solid fa-circle-check text-green-400 text-xl"></i>' : 
+                '<i class="fa-solid fa-circle-exclamation text-red-400 text-xl"></i>';
+            
+            toast.innerHTML = `${icon}<span class="font-medium">${message}</span>`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'slideIn 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const fullname = document.getElementById('fullname').value.trim();
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+            const terms = document.getElementById('terms').checked;
+
+            if (!terms) {
+                showToast('Please accept the terms and conditions', 'error');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('signup-btn');
+            const btnText = document.getElementById('btn-text');
+            const btnSpinner = document.getElementById('btn-spinner');
+
+            btn.disabled = true;
+            btnText.textContent = 'Creating Account...';
+            btnSpinner.classList.remove('hidden');
+
+            try {
+                const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                await setDoc(doc(db, 'users', user.uid), {
+                    fullname: fullname,
+                    username: username,
+                    email: email,
+                    createdAt: new Date().toISOString(),
+                    uid: user.uid
+                });
+
+                showToast('Account created successfully! Redirecting...', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+
+            } catch (error) {
+                console.error('Error:', error);
+                let errorMessage = 'Failed to create account';
+
+                if (error.code === 'auth/email-already-in-use') {
+                    errorMessage = 'Email is already registered';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'Invalid email address';
+                } else if (error.code === 'auth/weak-password') {
+                    errorMessage = 'Password is too weak';
+                }
+
+                showToast(errorMessage, 'error');
+
+                btn.disabled = false;
+                btnText.textContent = 'Create My Account';
+                btnSpinner.classList.add('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
